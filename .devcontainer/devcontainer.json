@@ -1,0 +1,21 @@
+{
+  "name": "Backup y Seguridad",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/itsmechlark/features/postgresql:1": {
+      "version": "16"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+        "bootcamp.bootcamp-extension"
+      ]
+    }
+  },
+  "postCreateCommand": "sudo pg_ctlcluster 16 main start && sudo -u postgres psql -c \"ALTER USER postgres PASSWORD 'postgres';\" && sudo -u postgres psql -f init.sql",
+  "remoteUser": "vscode"
+}
